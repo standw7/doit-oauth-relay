@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>DoIt – Completing Google Calendar setup…</title>
+  <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#fafafa;color:#333}p{font-size:1.1rem}</style>
+</head>
+<body>
+  <p id="msg">Redirecting to DoIt…</p>
+  <noscript><p>JavaScript is required to complete the redirect.</p></noscript>
+  <script>
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get('code');
+      var state = params.get('state');
+      if (!code) {
+        document.getElementById('msg').textContent = 'Missing authorization code. Please try connecting again from DoIt settings.';
+        return;
+      }
+      var target = 'http://tasks.homelab/settings?google=callback'
+        + '&code=' + encodeURIComponent(code)
+        + (state ? '&state=' + encodeURIComponent(state) : '');
+      window.location.replace(target);
+    })();
+  </script>
+</body>
+</html>
